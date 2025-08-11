@@ -1,4 +1,4 @@
-import { pgTable, varchar, uuid, timestamp, boolean, integer } from "drizzle-orm/pg-core";
+import { pgTable, varchar, uuid, timestamp, boolean, integer, text } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
 export const users = pgTable("users", {
@@ -64,3 +64,11 @@ export const subscriptionCredits = pgTable(
     updatedAt:      timestamp('updated_at').notNull().default(sql`now()`),
   }
 )
+
+export const refreshTokens = pgTable('refresh_tokens', {
+  token:      text('token').primaryKey(), // store full JWT or a hash
+  userId:     uuid('user_id').notNull(),
+  revoked:    boolean('revoked').notNull().default(false),
+  expiresAt:  timestamp('expires_at').notNull(),
+  createdAt:  timestamp('created_at').defaultNow(),
+})
